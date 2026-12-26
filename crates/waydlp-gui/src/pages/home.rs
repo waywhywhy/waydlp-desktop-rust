@@ -239,10 +239,8 @@ impl WaydlpApp {
                 let u = self.url_input.clone();
                 self.analyze(&u, false);
             }
-            if ui.button("📋 Paste").on_hover_text("Paste a link from the clipboard").clicked()
-                && let Some(t) = self.read_clipboard()
-            {
-                self.url_input = t;
+            if ui.button("📋 Paste").on_hover_text("Paste a link from the clipboard").clicked() {
+                crate::widgets::paste_over(ui.ctx(), r.id, &self.url_input);
                 self.url_error = None;
             }
             let has = !self.url_input.trim().is_empty();
