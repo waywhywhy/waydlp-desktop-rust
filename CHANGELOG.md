@@ -6,8 +6,13 @@ All notable changes to waydlp desktop are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-26
+
 ### Fixed
 - Pasting a link with Ctrl+V or the Paste button now works on Linux, including Wayland. Ctrl+V and copying from the app also use the system clipboard on Windows.
+
+### Security
+- Updated `serde_json` and `url` to versions that fix published security advisories.
 
 ## [0.2.0] - 2026-11-13
 
