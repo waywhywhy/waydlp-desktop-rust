@@ -803,13 +803,6 @@ impl WaydlpApp {
         self.ctx.request_repaint_after(Duration::from_secs(1));
     }
 
-    pub fn read_clipboard(&mut self) -> Option<String> {
-        if self.clipboard.is_none() {
-            self.clipboard = arboard::Clipboard::new().ok();
-        }
-        self.clipboard.as_mut()?.get_text().ok().map(|t| t.trim().to_string())
-    }
-
     fn apply_theme_if_needed(&mut self) {
         let ap = &self.settings.appearance;
         let opts = ThemeOptions {

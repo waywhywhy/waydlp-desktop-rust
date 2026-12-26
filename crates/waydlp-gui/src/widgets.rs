@@ -100,6 +100,18 @@ pub fn setting_row(ui: &mut Ui, label: &str, help: &str, add: impl FnOnce(&mut U
     ui.add_space(4.0);
 }
 
+/// Replace the contents of a text field with the system clipboard, using the
+/// same path as Ctrl+V: on Wayland only the focused window may read it.
+pub fn paste_over(ctx: &egui::Context, field: egui::Id, current: &str) {
+    use egui::text::{CCursor, CCursorRange};
+    let mut state = egui::text_edit::TextEditState::load(ctx, field).unwrap_or_default();
+    let all = CCursorRange::two(CCursor::new(0), CCursor::new(current.chars().count()));
+    state.cursor.set_char_range(Some(all));
+    state.store(ctx, field);
+    ctx.memory_mut(|m| m.request_focus(field));
+    ctx.send_viewport_cmd(egui::ViewportCommand::RequestPaste);
+}
+
 /// Compress sorted 1-based indices into a yt-dlp `--playlist-items` spec.
 pub fn items_spec(indices: &[usize]) -> String {
     let mut out: Vec<String> = Vec::new();
@@ -126,6 +138,28 @@ mod tests {
         assert_eq!(items_spec(&[1, 2, 3, 5, 7, 8]), "1-3,5,7-8");
         assert_eq!(items_spec(&[4]), "4");
         assert_eq!(items_spec(&[]), "");
+    }
+
+    #[test]
+    fn paste_over_replaces_the_whole_field() {
+        let ctx = egui::Context::default();
+        let field = egui::Id::unique("url");
+        let mut text = String::from("https://old.example/é");
+        let mut frame = |events, paste: bool| {
+            let input = egui::RawInput { events, ..Default::default() };
+            let mut out = ctx.run_ui(input, |ui| {
+                ui.add(egui::TextEdit::singleline(&mut text).id(field));
+                if paste {
+                    paste_over(ui.ctx(), field, &text);
+                }
+            });
+            out.textures_delta.clear();
+            out.viewport_output[&egui::ViewportId::ROOT].commands.contains(&egui::ViewportCommand::RequestPaste)
+        };
+        frame(vec![], false);
+        assert!(frame(vec![], true), "asks the window for the clipboard");
+        frame(vec![egui::Event::Paste("https://new.example/".into())], false);
+        assert_eq!(text, "https://new.example/");
     }
 
     #[test]

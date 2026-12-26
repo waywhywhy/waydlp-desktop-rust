@@ -73,7 +73,7 @@ flate2 = "1.1"
 tar = "0.4"
 semver = "1.0"
 clap = { version = "4.6", features = ["derive"] }
-eframe = { version = "0.37", default-features = false, features = ["accesskit", "default_fonts", "wgpu", "glow", "wayland", "x11", "persistence"] }
+eframe = { version = "0.37", default-features = false, features = ["accesskit", "clipboard", "default_fonts", "wgpu", "glow", "wayland", "x11", "persistence"] }
 egui = { version = "0.37", features = ["monochrome_emoji_fonts"] }
 egui_extras = { version = "0.37", features = ["image", "http"] }
 image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "gif"] }
