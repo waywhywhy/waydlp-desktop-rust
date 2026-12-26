@@ -11,6 +11,7 @@ ignore = [
   { id = "RUSTSEC-2026-0370", reason = "Transitive zbus 5 wire types; awaiting upstream zbus 6 migration" },
   { id = "RUSTSEC-2026-0371", reason = "Transitive zbus 5 name types; awaiting upstream zbus 6 migration" },
   { id = "RUSTSEC-2026-0372", reason = "Transitive zbus 5 derive macros; awaiting upstream zbus 6 migration" },
+  { id = "RUSTSEC-2026-0543", reason = "chrono is unmaintained, not vulnerable; no fixed version, migrate to jiff or time" },
 ]
 
 [licenses]
